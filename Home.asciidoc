@@ -1,0 +1,47 @@
+Welcome to the go-fundamental-programming wiki!
+
+https://blog.csdn.net/chenansic/article/details/44122107
+
+
+rebase 工作流：
+
+git rebase 
+while(存在冲突) {
+    git status
+    找到当前冲突文件，编辑解决冲突
+    git add -u
+    git rebase --continue
+    if( git rebase --abort )
+        break; 
+}
+
+
+merge工作流 ：
+
+1.git pull  (或fetch && merge) 
+2.编辑冲突文件
+3.git pull
+
+Learn Git Branching  学习git的实战方法
+https://learngitbranching.js.org/
+
+
+Git cherry-pick 和 rebase 的混合用法
+
+之前:
+A-B  : master
+   \
+    C-D-E-F-G :topic
+
+之后:
+A-B-D-F  :master
+       \
+        C-E-G :topic
+
+
+操作步骤:
+$ git checkout master
+$ git cherry-pick D
+$ git cherry-pick F
+$ git checkout topic
+$ git rebase master
