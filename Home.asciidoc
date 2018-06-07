@@ -1,1 +1,102 @@
 Welcome to the go-fundamental-programming wiki!
+
+for + while 
+shell读取文件内容
+
+按行读取文件的几种方法。
+1. 读取文件内容:
+cat 3.go | while read line
+do
+    echo $line
+   
+done
+
+//写成一行: cat 3.go | while read line; do  echo $line; done
+
+2.读取文件内容: 注意：用for有一个小bug,不是一行一行来读，是按空格来分。
+for line in $(cat 3.go)
+do
+    echo $line
+done 
+
+3.
+while read line
+do
+    echo $line
+done < 3.go
+
+
+
+#!/bin/bash
+
+for循环1:
+for i in {1..10}
+do
+   echo $i
+done
+
+for循环2:
+for j in 1 2 3 4 5
+do
+   echo $j
+done
+
+两种方式计算 expression 表达式的值
+$((expression))  , 计算表达式 expression 的值
+$(expr expression) ,计算表达式 expression 的值
+$((1+2))
+$(expr 1+2)
+
+赋值语句=,两边不要有空格
+
+min=1
+max=10
+while [ ${min} -le ${max} ]
+do
+    echo "min1=" $min
+    min=$(( $min + 1 )) 
+done
+
+min=1
+max=10
+while [ ${min} -le ${max} ]
+do
+    echo "min2=" $min
+    min=$(expr $min + 1 )
+done
+
+
+IFS Internal Field Separator,内部的域分隔符 , 例如:
+line=learn:unix:at:livefire:labs
+OIFS=$IFS
+IFS=:
+for i in $line
+do
+    echo $i
+done
+
+
+Shell中while循环的done 后接一个重定向<
+
+读文件的方法：
+第一步： 将文件的内容通过管道（|）或重定向（<）的方式传给while
+第二步： 在while中调用read将文件内容一行一行的读出来，并将值给read后紧随的变量,变量中就保存了当前行中的内容。
+
+while 读取文件内容方式1:
+cat 1.txt |while read LINE
+do
+    echo $LINE
+done
+
+while 读取文件内容方式2:
+while read LINE
+do
+    echo $LINE
+done < 1.txt
+
+
+shell中的各种括号的使用方法
+
+
+awk 一行命令读取文件内容:
+awk '{print "Line"  NR  ":" $0}' T1.c
